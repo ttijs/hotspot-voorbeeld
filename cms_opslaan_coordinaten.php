@@ -10,7 +10,10 @@ $x_coordinaat = $post_data['x_coord'];
 $y_coordinaat = $post_data['y_coord'];
 
 # sql
-# UPDATE tabel_naam SET x_coordinaat = :x_coordinaat, y_coordinaat = :y_coordinaat WHERE id = :id   
+# include db connectie bestand
+# maak pdo sql
+# $sql = UPDATE tabel_naam SET x_coordinaat = :x_coordinaat, y_coordinaat = :y_coordinaat WHERE id = :id   
+
 
 $ge_encodeerde_gegevens = json_encode(array('id' => $id, 'x_coordinaat' => $x_coordinaat, 'y_coordinaat' => $y_coordinaat));
 echo $ge_encodeerde_gegevens;

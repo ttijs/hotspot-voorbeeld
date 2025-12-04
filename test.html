@@ -73,6 +73,9 @@
         <div id="verstuurknop">
             verstuur
         </div>
+        <div id="opgeslagen_data" style="background-color: yellow;">
+            hier komt de opgeslagen data
+        </div>
 
         <script>
             // zoek alle elementen met de class 'hotspot'
@@ -114,16 +117,13 @@
             let verstuurknop = document.getElementById('verstuurknop');
             verstuurknop.addEventListener('click', verstuurData);
             async function verstuurData() {
-
-                await fetch(URL, {
+                 const reponseData = await fetch(URL, {
                     method: 'post',
                     body: JSON.stringify(data)
-                    }).then(data => {
-                        alert('Data sent successfully');
-                        // data is anything returned by your API/backend code
-                        console.log(data.json());
-                    });
-                }
+                }).then(response => response.json());
+                console.log(reponseData);
+                document.getElementById('opgeslagen_data').innerText = 'de id is : ' + reponseData.id + ', de x coordinaat is : ' + reponseData.x_coordinaat + ', de y coordinaat is : ' + reponseData.y_coordinaat;
+            }
         </script>
 
 </body>
