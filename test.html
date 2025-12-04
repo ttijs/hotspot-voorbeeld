@@ -70,6 +70,10 @@
 
         </div>
 
+        <div id="verstuurknop">
+            verstuur
+        </div>
+
         <script>
             // zoek alle elementen met de class 'hotspot'
             const hotspots = document.querySelectorAll(".hotspot");
@@ -94,5 +98,33 @@
             // });
         </script>
 
-    </body>
+
+        <script>
+            let x = 300;
+            let y = 200;
+            let id = 3;
+
+            let data = {
+                id: id,
+                x_coord: x,
+                y_coord: y
+            }
+            let URL = 'cms_opslaan_coordinaten.php';
+
+            let verstuurknop = document.getElementById('verstuurknop');
+            verstuurknop.addEventListener('click', verstuurData);
+            async function verstuurData() {
+
+                await fetch(URL, {
+                    method: 'post',
+                    body: JSON.stringify(data)
+                    }).then(data => {
+                        alert('Data sent successfully');
+                        // data is anything returned by your API/backend code
+                        console.log(data.json());
+                    });
+                }
+        </script>
+
+</body>
 </html>
